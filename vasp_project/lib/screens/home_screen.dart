@@ -14,7 +14,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: Colors.grey.shade50,
       appBar: AppBar(
         backgroundColor: primaryRed,
         foregroundColor: Colors.white,
@@ -68,7 +68,7 @@ class HomePage extends StatelessWidget {
                 const SizedBox(height: 8),
                 Chip(
                   label: Text('Authenticated via $via'),
-                  backgroundColor: const Color(0xFFF1F5F9),
+                  backgroundColor: Colors.grey.shade100,
                   side: BorderSide.none,
                 ),
                 const SizedBox(height: 20),

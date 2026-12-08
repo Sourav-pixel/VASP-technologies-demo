@@ -2,9 +2,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 const primaryRed = Color(0xFF8E0038);
-const darkText = Color(0xFF1E293B);
-const grayText = Color(0xFF64748B);
-const boxBorder = Color(0xFFD0D7DE);
+const darkText = Colors.black87;
+final grayText = Colors.grey.shade600;
+final boxBorder = Colors.grey.shade300;
 
 class HeaderBanner extends StatefulWidget {
   const HeaderBanner({super.key});

@@ -39,7 +39,7 @@ class _LoginPageState extends State<LoginPage> {
     var clean = val.replaceAll(RegExp(r'[\s\-]'), '');
     if (RegExp(r'^\+?\d+$').hasMatch(clean)) {
       var nums = val.replaceAll(RegExp(r'\D'), '');
-      if (nums.length < 10 || nums.length > 15) {
+      if (nums.length != 10) {
         setState(() {
           errMsg = 'Enter a valid 10-digit phone number.';
         });
@@ -140,11 +140,10 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  Widget mainBtn(Key btnKey, String text, VoidCallback tap) {
+  Widget mainBtn(String text, VoidCallback tap) {
     return SizedBox(
       height: 44,
       child: ElevatedButton(
-        key: btnKey,
         onPressed: tap,
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryRed,
@@ -175,7 +174,7 @@ class _LoginPageState extends State<LoginPage> {
   InputDecoration fieldStyle(String hint, IconData ic, [Widget? endIcon]) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: grayText, fontSize: 12.5),
+      hintStyle: TextStyle(color: grayText, fontSize: 12.5),
       prefixIcon: Icon(ic, color: darkText, size: 18),
       prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 40),
       suffixIcon: endIcon,
@@ -185,11 +184,25 @@ class _LoginPageState extends State<LoginPage> {
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(24),
-        borderSide: const BorderSide(color: boxBorder, width: 1.1),
+        borderSide: BorderSide(color: boxBorder, width: 1.1),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(24),
         borderSide: const BorderSide(color: primaryRed, width: 1.5),
+      ),
+    );
+  }
+
+  Widget errorView() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, left: 4),
+      child: Text(
+        errMsg!,
+        style: TextStyle(
+          color: Colors.red.shade700,
+          fontSize: 12.5,
+          fontWeight: FontWeight.w500,
+        ),
       ),
     );
   }
@@ -214,13 +227,12 @@ class _LoginPageState extends State<LoginPage> {
             ),
           ),
           const SizedBox(height: 2),
-          const Text(
+          Text(
             'Login with your credentials',
             style: TextStyle(fontSize: 11.5, color: grayText),
           ),
           const SizedBox(height: 16),
           TextField(
-            key: const Key('identifier_field'),
             controller: idCtrl,
             textInputAction: TextInputAction.done,
             onSubmitted: (v) => nextStep(),
@@ -232,24 +244,13 @@ class _LoginPageState extends State<LoginPage> {
               Icons.person_outline_rounded,
             ),
           ),
-          if (errMsg != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8, left: 4),
-              child: Text(
-                errMsg!,
-                style: const TextStyle(
-                  color: Color(0xFFB91C1C),
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
+          if (errMsg != null) errorView(),
           const SizedBox(height: 10),
-          const Row(
+          Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Icon(Icons.info_outline_rounded, size: 14, color: grayText),
-              SizedBox(width: 6),
+              const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   'Phone numbers receive an OTP; employee usernames use a password.',
@@ -259,7 +260,7 @@ class _LoginPageState extends State<LoginPage> {
             ],
           ),
           const SizedBox(height: 14),
-          mainBtn(const Key('continue_button'), 'Continue', nextStep),
+          mainBtn('Continue', nextStep),
           const SizedBox(height: 8),
           Center(
             child: TextButton(
@@ -304,7 +305,7 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 2),
                     Text(
                       'Signing in as $userVal',
-                      style: const TextStyle(fontSize: 11.5, color: grayText),
+                      style: TextStyle(fontSize: 11.5, color: grayText),
                     ),
                   ],
                 ),
@@ -319,7 +320,6 @@ class _LoginPageState extends State<LoginPage> {
           ),
           const SizedBox(height: 18),
           TextField(
-            key: const Key('password_field'),
             controller: pwCtrl,
             autofocus: true,
             obscureText: hidePw,
@@ -342,20 +342,9 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
           ),
-          if (errMsg != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8, left: 4),
-              child: Text(
-                errMsg!,
-                style: const TextStyle(
-                  color: Color(0xFFB91C1C),
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
+          if (errMsg != null) errorView(),
           const SizedBox(height: 18),
-          mainBtn(const Key('password_submit_button'), 'Sign In', checkPw),
+          mainBtn('Sign In', checkPw),
           const SizedBox(height: 10),
           Center(
             child: TextButton(
@@ -392,7 +381,7 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 2),
                     Text(
                       'Enter the 6-digit code for $userVal',
-                      style: const TextStyle(fontSize: 11.5, color: grayText),
+                      style: TextStyle(fontSize: 11.5, color: grayText),
                     ),
                   ],
                 ),
@@ -416,20 +405,9 @@ class _LoginPageState extends State<LoginPage> {
             },
             onDone: checkOtp,
           ),
-          if (errMsg != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 8, left: 4),
-              child: Text(
-                errMsg!,
-                style: const TextStyle(
-                  color: Color(0xFFB91C1C),
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
+          if (errMsg != null) errorView(),
           const SizedBox(height: 20),
-          mainBtn(const Key('verify_otp_button'), 'Verify & Continue', checkOtp),
+          mainBtn('Verify & Continue', checkOtp),
           const SizedBox(height: 10),
           Center(
             child: TextButton(
@@ -471,8 +449,8 @@ class _LoginPageState extends State<LoginPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (stage == 2)
-                      const Padding(
-                        padding: EdgeInsets.only(left: 10, bottom: 8),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10, bottom: 8),
                         child: Text(
                           'Welcome back!',
                           style: TextStyle(

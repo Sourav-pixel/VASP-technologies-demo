@@ -115,7 +115,6 @@ class OtpBoxesState extends State<OtpBoxes> {
             child: Focus(
               onKeyEvent: (node, ev) => onKey(i, ev),
               child: TextField(
-                key: Key('otp_box_$i'),
                 controller: ctrls[i],
                 focusNode: nodes[i],
                 keyboardType: TextInputType.number,
@@ -132,7 +131,7 @@ class OtpBoxesState extends State<OtpBoxes> {
                   filled: true,
                   fillColor: nodes[i].hasFocus
                       ? Colors.white
-                      : const Color(0xFFF8FAFC),
+                      : Colors.grey.shade50,
                   contentPadding: EdgeInsets.zero,
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
